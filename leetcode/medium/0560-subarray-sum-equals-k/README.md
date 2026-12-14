@@ -39,26 +39,24 @@ Output: 2
 ## Solution
 
 **Language:** Java  
-**Runtime:** 26 ms (beats 42.73%)  
-**Memory:** 48.2 MB (beats 68.20%)  
-**Submitted:** 2026-12-10T04:48:52.136Z  
+**Runtime:** 32 ms (beats 23.70%)  
+**Memory:** 47.8 MB (beats 94.22%)  
+**Submitted:** 2026-12-14T03:59:57.671Z  
 
 ```java
 class Solution {
     public int subarraySum(int[] nums, int k) {
-        int sum=0;
-        int count=0;
-        HashMap<Integer,Integer>map=new HashMap<>();
-        map.put(0,1);
-        for(int i=0;i<nums.length;i++){
-            sum+=nums[i];
-            int currentsum=sum-k;
-            if(map.containsKey(currentsum)){
-                count+=map.get(currentsum);
-            }
-            map.put(sum,map.getOrDefault(sum,0)+1);
-        }
-        return count;
+      int count=0;
+      int sum=0;
+      HashMap<Integer,Integer>map=new HashMap();
+      map.put(0,1);
+      for(int i=0;i<nums.length;i++){
+          sum+=nums[i];
+          int remove=sum-k;
+          count+=map.getOrDefault(remove,0);
+          map.put(sum,map.getOrDefault(sum,0)+1);
+      }
+      return count;
     }
 
 }
