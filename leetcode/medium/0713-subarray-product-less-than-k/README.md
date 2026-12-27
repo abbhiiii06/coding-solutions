@@ -42,25 +42,24 @@ Output: 0
 ## Solution
 
 **Language:** Java  
-**Runtime:** 392 ms (beats 14.95%)  
-**Memory:** 48.7 MB (beats 23.80%)  
-**Submitted:** 2026-12-27T23:37:56.459Z  
+**Runtime:** 3 ms (beats 99.42%)  
+**Memory:** 48.4 MB (beats 76.63%)  
+**Submitted:** 2026-12-27T23:54:32.558Z  
 
 ```java
 class Solution {
     public int numSubarrayProductLessThanK(int[] nums, int k) {
         if(k<=1) return 0;
         int count=0;
-        for(int i=0;i<nums.length;i++){
-            int pro=1;
-            for(int j=i;j<nums.length;j++){
-                pro*=nums[j];
-                if(pro<k){
-                    count++;
-                }else{
-                    break;
-                }
-            } 
+        int prod=1;
+        int left=0;
+        for(int right=0;right<nums.length;right++){
+            prod*=nums[right];
+            while(prod>=k){
+                prod/=nums[left];
+                left++;
+            }
+            count+=right-left+1;
         }
         return count;
     }
