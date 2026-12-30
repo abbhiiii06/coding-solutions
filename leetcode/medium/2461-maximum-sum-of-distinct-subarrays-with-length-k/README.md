@@ -53,16 +53,16 @@ We return 0 because no subarrays meet the conditions.
 ## Solution
 
 **Language:** Java  
-**Runtime:** 20 ms  
-**Memory:** 59.6 MB  
-**Submitted:** 2026-12-30T02:41:46.901Z  
+**Runtime:** 64 ms (beats 8.51%)  
+**Memory:** 92.1 MB (beats 94.18%)  
+**Submitted:** 2026-12-30T02:42:02.519Z  
 
 ```java
 class Solution {
-    private int atMost(int[] nums,int k ){
+    private long atMost(int[] nums,int k ){
         int left=0;
-        int max=0;
-        int sum=0;
+        long max=0;
+        long sum=0;
         HashMap<Integer,Integer>map=new HashMap<>();
         for(int right=0;right<nums.length;right++){
             map.put(nums[right],map.getOrDefault(nums[right],0)+1);
