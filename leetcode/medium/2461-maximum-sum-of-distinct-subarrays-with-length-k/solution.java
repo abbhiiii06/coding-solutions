@@ -1,8 +1,8 @@
 class Solution {
-    private int atMost(int[] nums,int k ){
+    private long atMost(int[] nums,int k ){
         int left=0;
-        int max=0;
-        int sum=0;
+        long max=0;
+        long sum=0;
         HashMap<Integer,Integer>map=new HashMap<>();
         for(int right=0;right<nums.length;right++){
             map.put(nums[right],map.getOrDefault(nums[right],0)+1);
